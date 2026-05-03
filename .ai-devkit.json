@@ -1,0 +1,27 @@
+{
+  "version": "0.27.0",
+  "environments": [
+    "cursor",
+    "claude",
+    "github",
+    "gemini",
+    "codex",
+    "windsurf",
+    "kilocode",
+    "amp",
+    "opencode",
+    "roo",
+    "antigravity"
+  ],
+  "phases": [
+    "requirements",
+    "design",
+    "planning",
+    "implementation",
+    "testing",
+    "deployment",
+    "monitoring"
+  ],
+  "createdAt": "2026-05-03T07:40:08.545Z",
+  "updatedAt": "2026-05-03T07:40:08.664Z"
+}
