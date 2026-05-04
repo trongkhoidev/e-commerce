@@ -11,6 +11,14 @@ namespace TrongKhoi
     {
         protected void Application_Start(object sender, EventArgs e)
         {
+            Application["VisitorCount"] = 0;
+        }
+
+        protected void Session_Start(object sender, EventArgs e)
+        {
+            Application.Lock();
+            Application["VisitorCount"] = Convert.ToInt32(Application["VisitorCount"]) + 1;
+            Application.UnLock();
         }
     }
 }

@@ -1,4 +1,4 @@
-<%@ Page Title="Chi tiết sản phẩm" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeFile="ProductDetails.aspx.cs" Inherits="TrongKhoi.ProductDetails" %>
+<%@ Page Title="Chi tiết sản phẩm" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ProductDetails.aspx.cs" Inherits="TrongKhoi.ProductDetails" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <style>
@@ -42,8 +42,8 @@
             
             <!-- Nút mua hàng -->
             <div class="d-flex gap-3 mt-auto">
-                <asp:Button ID="btnAddToCart" runat="server" Text="Thêm vào giỏ hàng" CssClass="btn btn-outline-danger btn-lg flex-grow-1" />
-                <asp:Button ID="btnBuyNow" runat="server" Text="Mua ngay" CssClass="btn btn-shopee btn-lg flex-grow-1" />
+                <asp:Button ID="btnAddToCart" runat="server" Text="Thêm vào giỏ hàng" CssClass="btn btn-outline-danger btn-lg flex-grow-1" OnClick="btnAddToCart_Click" />
+                <asp:Button ID="btnBuyNow" runat="server" Text="Mua ngay" CssClass="btn btn-shopee btn-lg flex-grow-1" OnClick="btnBuyNow_Click" />
             </div>
         </div>
     </div>
