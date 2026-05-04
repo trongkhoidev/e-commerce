@@ -3,6 +3,8 @@ using System.Data;
 using System.Web.UI;
 using System.Data.SqlClient;
 using System.Configuration;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace TrongKhoi
 {
@@ -97,6 +99,67 @@ namespace TrongKhoi
                 }
             }
             return dt;
+        }
+
+        protected void btnAddToCart_Click(object sender, EventArgs e)
+        {
+            AddToCart(false);
+        }
+
+        protected void btnBuyNow_Click(object sender, EventArgs e)
+        {
+            AddToCart(true);
+        }
+
+        private void AddToCart(bool isBuyNow)
+        {
+            if (Request.QueryString["id"] != null)
+            {
+                int productId;
+                if (int.TryParse(Request.QueryString["id"], out productId))
+                {
+                    DataTable dt = GetProductByID(productId);
+                    if (dt != null && dt.Rows.Count > 0)
+                    {
+                        DataRow row = dt.Rows[0];
+                        TrongKhoi.Models.CartItem item = new TrongKhoi.Models.CartItem
+                        {
+                            ProductID = Convert.ToInt32(row["ProductID"]),
+                            ProductName = row["ProductName"].ToString(),
+                            Price = Convert.ToDecimal(row["Price"]),
+                            ImageURL = row["ImageURL"].ToString(),
+                            Quantity = 1
+                        };
+
+                        List<TrongKhoi.Models.CartItem> cart = Session["Cart"] as List<TrongKhoi.Models.CartItem>;
+                        if (cart == null)
+                        {
+                            cart = new List<TrongKhoi.Models.CartItem>();
+                        }
+
+                        var existingItem = cart.FirstOrDefault(i => i.ProductID == item.ProductID);
+                        if (existingItem != null)
+                        {
+                            existingItem.Quantity++;
+                        }
+                        else
+                        {
+                            cart.Add(item);
+                        }
+
+                        Session["Cart"] = cart;
+
+                        if (isBuyNow)
+                        {
+                            Response.Redirect("Cart.aspx");
+                        }
+                        else
+                        {
+                            ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Đã thêm vào giỏ hàng!');", true);
+                        }
+                    }
+                }
+            }
         }
     }
 }

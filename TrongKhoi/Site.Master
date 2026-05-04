@@ -1,4 +1,4 @@
-<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.Master.cs" Inherits="TrongKhoi.Site" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TrongKhoi.Site" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -42,12 +42,10 @@
                     </div>
                     
                     <div class="col-md-3 col-12 text-center text-md-end">
-                        <a href="#" class="text-white text-decoration-none me-3">
+                        <a href="Cart.aspx" class="text-white text-decoration-none me-3">
                             <i class="bi bi-cart3 fs-5"></i> Giỏ hàng
                         </a>
-                        <a href="#" class="text-white text-decoration-none">
-                            <i class="bi bi-person-circle fs-5"></i> Đăng nhập
-                        </a>
+                        <asp:LoginStatus ID="LoginStatus1" runat="server" CssClass="text-white text-decoration-none" LoginText="<i class='bi bi-person-circle fs-5'></i> Đăng nhập" LogoutText="<i class='bi bi-box-arrow-right fs-5'></i> Đăng xuất" />
                     </div>
                 </div>
             </div>
@@ -55,6 +53,9 @@
             <div class="container mt-2 d-none d-md-block">
                 <nav class="nav">
                     <a class="nav-link text-white ps-0" href="Default.aspx">Tất cả</a>
+                    <% if (HttpContext.Current.User.Identity.IsAuthenticated && HttpContext.Current.User.Identity.Name.ToLower() == "admin") { %>
+                        <a class="nav-link text-warning fw-bold" href="Admin.aspx"><i class="bi bi-shield-lock"></i> Quản trị</a>
+                    <% } %>
                     <asp:Repeater ID="rptCategories" runat="server">
                         <ItemTemplate>
                             <a class="nav-link text-white" href='Default.aspx?cat=<%# Eval("CategoryID") %>'>

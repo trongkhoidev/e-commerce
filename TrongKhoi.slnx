@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Lazada/Lazada.csproj" Id="394900b4-c231-4ca9-84c1-aba82cd01e26" />
+  <Project Path="Tiki/Tiki.csproj" Id="9e34d964-be10-4453-a602-bb49f18dc0c6" />
   <Project Path="TrongKhoi/TrongKhoi.csproj" Id="66c2fe03-0023-455c-a3e8-8c4dbbbd7d38" />
 </Solution>
